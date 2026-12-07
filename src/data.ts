@@ -15,8 +15,6 @@ import javascript from './assets/logos/javascript.svg'
 import java from './assets/logos/java.svg'
 import python from './assets/logos/python.svg'
 import go from './assets/logos/go.svg'
-import html5 from './assets/logos/html5.svg'
-import css3 from './assets/logos/css3.svg'
 import rLang from './assets/logos/r.svg'
 import sql from './assets/logos/sql.svg'
 import kdb from './assets/logos/kdb.svg'
@@ -32,6 +30,7 @@ import supabase from './assets/logos/supabase.svg'
 import firebase from './assets/logos/firebase.svg'
 import aws from './assets/logos/amazonwebservices.svg'
 import docker from './assets/logos/docker.svg'
+import traefik from './assets/logos/traefik.svg'
 import git from './assets/logos/git.svg'
 import prometheus from './assets/logos/prometheus.svg'
 import grafana from './assets/logos/grafana.svg'
@@ -116,7 +115,7 @@ export const projects: Project[] = [
       },
       {
         title: 'Rules first, a model only where measured',
-        body: "Deterministic rules classify most recruiting email. A language model sees only what they can't settle, and anything it decides on its own is flagged. On a held-out, hand-labeled inbox it classifies 92% of job email correctly.",
+        body: "Deterministic rules classify most recruiting email, and a language model sees only what they can't settle. Rejections and offers it finds on its own wait for you to confirm. On 103 held-out, hand-labeled messages from one inbox, it classifies 92% of job email correctly and calls the model for only 10.",
       },
       {
         title: '800+ tests, CI on every push',
@@ -136,6 +135,7 @@ export const projects: Project[] = [
     stack: ['Go', 'Next.js 16', 'TypeScript', 'PostgreSQL', 'Docker', 'BuildKit', 'Traefik'],
     source: 'https://github.com/TanhimMalik/shipyard',
     sourceLabel: 'Code',
+    note: 'Runs locally for now, no public demo yet.',
     highlights: [
       {
         title: 'From Git to a running container',
@@ -207,6 +207,7 @@ export const experience = [
   {
     company: 'Tripadvisor',
     role: 'Apprentice Software Engineer',
+    team: 'Cloud & Platform Engineering',
     period: 'Mar 2024 – Oct 2024',
     location: 'New York, NY',
     points: [
@@ -220,6 +221,7 @@ export const experience = [
   {
     company: 'Jefferies',
     role: 'Software Engineer Intern',
+    team: 'Fixed Income / Trading Systems',
     period: 'Feb 2023 – Aug 2023',
     location: 'New York, NY',
     points: [
@@ -244,14 +246,41 @@ export const stack: { group: string; items: StackItem[] }[] = [
     group: 'Languages',
     items: [
       { name: 'TypeScript', logo: typescript },
-      { name: 'JavaScript', logo: javascript },
       { name: 'Java', logo: java },
       { name: 'Python', logo: python },
       { name: 'Go', logo: go },
-      { name: 'R', logo: rLang },
       { name: 'SQL', logo: sql },
-      { name: 'HTML', logo: html5 },
-      { name: 'CSS', logo: css3 },
+      { name: 'JavaScript', logo: javascript },
+      { name: 'R', logo: rLang },
+    ],
+  },
+  {
+    group: 'Backend & data',
+    items: [
+      { name: 'Node.js', logo: nodejs },
+      { name: 'Spring Boot', logo: spring },
+      { name: 'Kafka', logo: kafka },
+      { name: 'Flask', logo: flask },
+      { name: 'PostgreSQL', logo: postgres },
+      { name: 'kdb+', logo: kdb, note: 'Time-series database' },
+      { name: 'Supabase', logo: supabase },
+      { name: 'Firebase', logo: firebase },
+    ],
+  },
+  {
+    group: 'Cloud & infrastructure',
+    items: [
+      { name: 'AWS', logo: aws, note: 'EC2, S3, Lambda, Redshift, CDK' },
+      { name: 'Docker', logo: docker },
+      { name: 'Traefik', logo: traefik },
+      { name: 'Git', logo: git },
+    ],
+  },
+  {
+    group: 'Observability',
+    items: [
+      { name: 'Prometheus', logo: prometheus },
+      { name: 'Grafana', logo: grafana, note: 'Dashboards, alerts, Loki logs' },
     ],
   },
   {
@@ -260,29 +289,6 @@ export const stack: { group: string; items: StackItem[] }[] = [
       { name: 'React', logo: react },
       { name: 'Next.js', logo: nextjs },
       { name: 'Tailwind CSS', logo: tailwind },
-    ],
-  },
-  {
-    group: 'Backend & data',
-    items: [
-      { name: 'Node.js', logo: nodejs },
-      { name: 'Spring Boot', logo: spring },
-      { name: 'Flask', logo: flask },
-      { name: 'Kafka', logo: kafka },
-      { name: 'PostgreSQL', logo: postgres },
-      { name: 'kdb+', logo: kdb, note: 'Time-series database' },
-      { name: 'Supabase', logo: supabase },
-      { name: 'Firebase', logo: firebase },
-    ],
-  },
-  {
-    group: 'Cloud & tools',
-    items: [
-      { name: 'AWS', logo: aws, note: 'EC2, S3, Lambda, Redshift, CDK' },
-      { name: 'Docker', logo: docker },
-      { name: 'Git', logo: git },
-      { name: 'Prometheus', logo: prometheus },
-      { name: 'Grafana', logo: grafana },
     ],
   },
 ]

@@ -39,16 +39,22 @@ export function Hero() {
 
         <h1 className="mt-8 max-w-5xl text-[clamp(2.75rem,7vw,5.75rem)] leading-[0.95] font-bold tracking-[-0.045em]">
           <Words text={`Hi, I'm ${profile.firstName}.`} start={0} />{' '}
+          {/* On desktop the middle line is fixed so "the" ends a line and the astronaut has clear space above it. */}
           <span className="block text-faint">
-            <Words text="I build web apps and the systems behind them." start={3} perch={5}>
-              <Astronaut className="hidden lg:block" />
-            </Words>
+            <Words text="I build backend" start={3} />{' '}
+            <span className="lg:block">
+              <Words text="systems and the" start={6} perch={2}>
+                <Astronaut className="hidden lg:block" />
+              </Words>
+            </span>{' '}
+            <Words text="apps on top of them." start={9} />
           </span>
         </h1>
 
         <Reveal delay={160}>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
-            I'm a software engineer who has built developer tooling at Tripadvisor and trading-desk apps at Jefferies.
+            I'm a software engineer. I've built developer platform tools and AWS automation at Tripadvisor, and trading
+            and monitoring systems at Jefferies.
           </p>
         </Reveal>
 
