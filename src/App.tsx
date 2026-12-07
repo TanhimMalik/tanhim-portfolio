@@ -4,6 +4,7 @@ import { Impact } from './components/Impact'
 import { Work } from './components/Work'
 import { Experience } from './components/Experience'
 import { Stack } from './components/Stack'
+import { Education } from './components/Education'
 import { Contact } from './components/Contact'
 
 function App() {
@@ -19,9 +20,10 @@ function App() {
       <main id="main">
         <Hero />
         <Impact />
-        <Work />
         <Experience />
+        <Work />
         <Stack />
+        <Education />
       </main>
       <Contact />
     </>

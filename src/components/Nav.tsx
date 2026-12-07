@@ -5,8 +5,8 @@ import { useTheme } from '../useTheme'
 import { nudgeDown } from './ui'
 
 const LINKS = [
-  { href: '#work', label: 'Work' },
   { href: '#experience', label: 'Experience' },
+  { href: '#work', label: 'Work' },
   { href: '#stack', label: 'Stack' },
   { href: '#contact', label: 'Contact' },
 ]

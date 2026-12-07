@@ -1,4 +1,4 @@
-import { education, experience } from '../data'
+import { experience } from '../data'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 import { chip, container, eyebrow } from './ui'
@@ -31,6 +31,7 @@ export function Experience() {
                   <div className="lg:col-span-4">
                     <h3 className="text-3xl font-bold tracking-tight sm:text-4xl">{job.company}</h3>
                     <p className="mt-2 font-medium text-ink-soft">{job.role}</p>
+                    <p className="mt-0.5 text-sm text-muted">{job.team}</p>
                     <p className={`${eyebrow} mt-4 text-muted`}>{job.period}</p>
                     <p className="mt-1 text-sm text-muted">{job.location}</p>
                   </div>
@@ -57,18 +58,6 @@ export function Experience() {
           ))}
         </ol>
 
-        <Reveal className="mt-16">
-          <h3 className={`${eyebrow} text-muted`}>Education</h3>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-            {education.map((item) => (
-              <li key={item.school} className="spotlight rounded-3xl border border-line bg-surface p-6 sm:p-7">
-                <p className="font-display text-xl font-bold tracking-tight">{item.school}</p>
-                <p className="mt-1 text-ink-soft">{item.credential}</p>
-                <p className={`${eyebrow} mt-5 text-muted`}>{item.period}</p>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
       </div>
     </section>
   )
