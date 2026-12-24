@@ -11,9 +11,8 @@ export function CountUp({ value }: { value: string }) {
   useEffect(() => {
     const el = ref.current
     if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    // Already on screen: show the number rather than a zero.
+    // Already on screen when the page loads: leave the number alone.
     if (el.getBoundingClientRect().top < innerHeight) return
-    setCurrent(0)
     let frame = 0
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
