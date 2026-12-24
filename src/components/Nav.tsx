@@ -42,7 +42,8 @@ export function Nav({ caseStudy = false }: { caseStudy?: boolean }) {
   }, [target])
 
   useEffect(() => {
-    const targets = ['#top', ...LINKS.map((link) => link.href)]
+    // Education has no link, so nothing is marked there.
+    const targets = ['#top', '#education', ...LINKS.map((link) => link.href)]
       .map((href) => document.querySelector(href))
       .filter((el): el is Element => el !== null)
     const observer = new IntersectionObserver(

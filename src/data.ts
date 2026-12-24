@@ -243,7 +243,7 @@ export const education = [
   { school: 'Year Up NY', credential: 'Technical Diploma, Software Development', period: 'Aug 2023' },
 ]
 
-export type StackItem = { name: string; logo: string; note?: string }
+export type StackItem = { name: string; logo: string; darkLogo?: boolean; note?: string }
 
 export const stack: { group: string; items: StackItem[] }[] = [
   {
@@ -263,10 +263,10 @@ export const stack: { group: string; items: StackItem[] }[] = [
     items: [
       { name: 'Node.js', logo: nodejs },
       { name: 'Spring Boot', logo: spring },
-      { name: 'Kafka', logo: kafka },
-      { name: 'Flask', logo: flask },
+      { name: 'Kafka', logo: kafka, darkLogo: true },
+      { name: 'Flask', logo: flask, darkLogo: true },
       { name: 'PostgreSQL', logo: postgres },
-      { name: 'kdb+', logo: kdb, note: 'Time-series database' },
+      { name: 'kdb+', logo: kdb, darkLogo: true, note: 'Time-series database' },
       { name: 'Supabase', logo: supabase },
       { name: 'Firebase', logo: firebase },
     ],
@@ -274,7 +274,7 @@ export const stack: { group: string; items: StackItem[] }[] = [
   {
     group: 'Cloud & infrastructure',
     items: [
-      { name: 'AWS', logo: aws, note: 'EC2, S3, Lambda, Redshift, CDK' },
+      { name: 'AWS', logo: aws, darkLogo: true, note: 'EC2, S3, Lambda, Redshift, CDK' },
       { name: 'Docker', logo: docker },
       { name: 'Traefik', logo: traefik },
       { name: 'Git', logo: git },
@@ -291,7 +291,7 @@ export const stack: { group: string; items: StackItem[] }[] = [
     group: 'Frontend',
     items: [
       { name: 'React', logo: react },
-      { name: 'Next.js', logo: nextjs },
+      { name: 'Next.js', logo: nextjs, darkLogo: true },
       { name: 'Tailwind CSS', logo: tailwind },
     ],
   },

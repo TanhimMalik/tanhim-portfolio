@@ -1,17 +1,24 @@
-import { useRef, useState } from 'react'
-import { ArrowUp, Check, Copy, DownloadSimple, EnvelopeSimple, GithubLogo, LinkedinLogo } from '@phosphor-icons/react'
+import { useState } from 'react'
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Check,
+  Copy,
+  DownloadSimple,
+  EnvelopeSimple,
+  FileText,
+  GithubLogo,
+  LinkedinLogo,
+} from '@phosphor-icons/react'
 import { profile } from '../data'
-import { useCursorPull } from '../useCursorPull'
 import { Astronaut } from './Astronaut'
 import { Reveal } from './Reveal'
-import { buttonPrimary, buttonSecondary, container, eyebrow, nudgeDown, nudgeUp, textLink, underline } from './ui'
+import { buttonPrimary, buttonSecondary, container, nudgeDown, nudgeUp, nudgeUpRight, underline } from './ui'
 
 const copyLabels = { idle: 'Copy email', copied: 'Copied', failed: "Couldn't copy" }
 
 export function Contact() {
   const [copyState, setCopyState] = useState<keyof typeof copyLabels>('idle')
-  const glowRef = useRef<HTMLDivElement>(null)
-  useCursorPull(glowRef)
 
   const copyEmail = () => {
     const show = (state: keyof typeof copyLabels) => {
@@ -24,31 +31,28 @@ export function Contact() {
     )
   }
 
-  return (
-    <footer id="contact" className="pt-12 pb-10 sm:pt-16">
-      <div className={container}>
-        <Reveal>
-          <div className="relative isolate overflow-clip rounded-panel border border-line bg-surface px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
-            <div ref={glowRef} aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-              <div data-pull="1" className="absolute -right-24 -bottom-48">
-                <div className="size-[30rem] animate-drift-a rounded-full bg-[#ffb28a] opacity-40 blur-[110px] dark:opacity-15" />
-              </div>
-              <div data-pull="0.6" className="absolute -bottom-48 left-1/4">
-                <div className="size-[24rem] animate-drift-b rounded-full bg-[#a9c1ea] opacity-25 blur-[110px] dark:opacity-10" />
-              </div>
-            </div>
+  const links = [
+    { label: 'GitHub', href: profile.github, Icon: GithubLogo },
+    { label: 'LinkedIn', href: profile.linkedin, Icon: LinkedinLogo },
+  ]
+  const row =
+    'group/link flex min-h-14 items-center gap-3 border-b border-line font-semibold transition-colors hover:text-accent-ink'
 
-            <p className={`${eyebrow} text-accent-ink`}>Contact</p>
-            <h2 className="mt-4 max-w-3xl text-headline">
+  // Over half the screen tall, so the nav can still mark Contact at the end of the page.
+  return (
+    <footer id="contact" className="flex min-h-[56svh] flex-col pb-10">
+      <div className={`${container} flex grow flex-col`}>
+        <Reveal className="grid gap-10 border-t border-line py-section lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <h2 className="text-display">
               Let's{' '}
               <span className="relative inline-block">
                 talk.
                 <Astronaut seat={{ x: 0.934, y: 0.132 }} watch="viewer" journey="arrives" greet />
-              </span>{' '}
-              <span className="block text-faint">Whether it's a role, a project or a question.</span>
+              </span>
             </h2>
-
-            <div className="mt-10 flex flex-wrap items-center gap-3">
+            <p className="mt-6 text-xl text-ink-soft">Whether it's a role, a project or a question.</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href={`mailto:${profile.email}`} className={buttonPrimary}>
                 <EnvelopeSimple weight="bold" className="size-4" aria-hidden />
                 {profile.email}
@@ -62,25 +66,29 @@ export function Contact() {
                 <span aria-live="polite">{copyLabels[copyState]}</span>
               </button>
             </div>
-
-            <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold">
-              <a href={profile.github} target="_blank" rel="noreferrer" className={textLink}>
-                <GithubLogo weight="fill" className="size-4" aria-hidden />
-                <span className={underline}>GitHub</span>
-              </a>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" className={textLink}>
-                <LinkedinLogo weight="fill" className="size-4" aria-hidden />
-                <span className={underline}>LinkedIn</span>
-              </a>
-              <a href={profile.resume} download className={textLink}>
-                <DownloadSimple weight="bold" className={`size-4 ${nudgeDown}`} aria-hidden />
-                <span className={underline}>Resume</span>
-              </a>
-            </div>
           </div>
+
+          <ul className="border-t border-line lg:col-span-5 lg:self-end">
+            {links.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noreferrer" className={row}>
+                  <Icon weight="fill" className="size-5" aria-hidden />
+                  {label}
+                  <ArrowUpRight weight="bold" className={`ml-auto size-4 ${nudgeUpRight}`} aria-hidden />
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={profile.resume} download className={row}>
+                <FileText weight="fill" className="size-5" aria-hidden />
+                Resume
+                <DownloadSimple weight="bold" className={`ml-auto size-4 ${nudgeDown}`} aria-hidden />
+              </a>
+            </li>
+          </ul>
         </Reveal>
 
-        <div className="mt-8 flex flex-col-reverse gap-3 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-auto flex flex-col-reverse gap-3 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {profile.name}
           </p>
