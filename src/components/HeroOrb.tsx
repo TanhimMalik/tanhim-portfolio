@@ -29,8 +29,7 @@ function project(radius: number, { elevation, roll }: Orbit, a: number) {
 
 // The hero's orb. The cursor acts as the light, the rings lean toward it, dragging
 // spins the moons, and a click sends out a ripple. Motion-sensitive visitors get a still orb.
-// The compact one sits in the page flow for screens too narrow for the full-size orb.
-export function HeroOrb({ compact = false, children }: PropsWithChildren<{ compact?: boolean }>) {
+export function HeroOrb({ children }: PropsWithChildren) {
   const root = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -261,7 +260,7 @@ export function HeroOrb({ compact = false, children }: PropsWithChildren<{ compa
   }, [])
 
   return (
-    <div ref={root} aria-hidden className={compact ? 'hero-orb is-compact' : 'hero-orb'}>
+    <div ref={root} aria-hidden className="hero-orb">
       <svg className="hero-orb-layer" viewBox="-100 -100 200 200">
         <path data-ring="back" className="hero-orb-ring is-back" />
         <path data-dots="back" className="hero-orb-dots is-back" />

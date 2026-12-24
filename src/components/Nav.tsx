@@ -20,6 +20,8 @@ export function Nav() {
   const [hovered, setHovered] = useState<string | null>(null)
   const [pill, setPill] = useState({ left: 0, width: 0, visible: false, instant: true })
   const linksRef = useRef<HTMLDivElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
   const target = hovered ?? active
 
   useLayoutEffect(() => {
@@ -56,17 +58,28 @@ export function Nav() {
   useEffect(() => {
     if (!open) return
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      menuButtonRef.current?.focus()
+    }
+    const onOutside = (e: Event) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpen(false)
     }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onOutside)
+    document.addEventListener('focusin', onOutside)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onOutside)
+      document.removeEventListener('focusin', onOutside)
+    }
   }, [open])
 
   return (
-    <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4">
+    <header ref={headerRef} className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4">
       <nav
         aria-label="Main"
-        className="mx-auto flex max-w-3xl items-center justify-between gap-2 rounded-full border border-line/80 bg-surface/75 p-1.5 pl-2 shadow-float backdrop-blur-md"
+        className="mx-auto flex max-w-3xl items-center justify-between gap-2 rounded-full border border-line/80 bg-surface/90 p-1.5 pl-2 shadow-float backdrop-blur-md"
       >
         <a href="#top" className="flex items-center gap-2.5 font-display text-[15px] font-bold tracking-tight whitespace-nowrap">
           <svg viewBox="0 0 64 64" aria-hidden className="size-8 shrink-0">
@@ -74,7 +87,7 @@ export function Nav() {
             <path d="M14 15h28v8H32v26h-8V23H14z" className="fill-canvas" />
             <circle cx="46" cy="44.5" r="5" className="fill-accent" />
           </svg>
-          {profile.name}
+          <span className="max-[22rem]:sr-only">{profile.name}</span>
         </a>
 
         <div ref={linksRef} className="relative hidden md:block" onPointerLeave={() => setHovered(null)}>
@@ -123,6 +136,7 @@ export function Nav() {
             <DownloadSimple weight="bold" className={`size-4 ${nudgeDown}`} aria-hidden />
           </a>
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}

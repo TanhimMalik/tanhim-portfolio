@@ -22,8 +22,9 @@
   --color-night: #101318;
   --color-night-ink: #f3f0ea;
 
-  --text-display: clamp(2.75rem, 7vw, 5.75rem);
-  --text-display--line-height: 0.95;
+  /* The first limit makes "systems and the" fill one line on a phone. */
+  --text-display: min((100vw - 2.5rem) / 7.25, 2rem + 4.9vw, 6.5rem);
+  --text-display--line-height: 0.94;
   --text-display--letter-spacing: -0.045em;
   --text-display--font-weight: 700;
   --text-headline: clamp(2.5rem, 6vw, 5rem);
@@ -46,18 +47,16 @@
 
   --animate-drift-a: drift-a 26s ease-in-out infinite;
   --animate-drift-b: drift-b 32s ease-in-out infinite;
-  --animate-rise: rise 0.9s var(--ease-out-soft) both;
+  --animate-rise: rise 0.6s var(--ease-out-soft) both;
 
   @keyframes rise {
     from {
       opacity: 0;
-      transform: translateY(0.35em);
-      filter: blur(10px);
+      transform: translateY(12px);
     }
     to {
       opacity: 1;
       transform: none;
-      filter: blur(0);
     }
   }
 
@@ -231,11 +230,37 @@ html.dark .spotlight::before {
   }
 }
 
+/* The hero's planet. Below lg it sits under the text and sets behind the next section. From lg
+   it stands beside the text, cropped by the edge of the screen. */
+.hero {
+  --orb-size: min(115vw, 42rem);
+  padding-bottom: calc(var(--orb-size) * 0.447 + 1.25rem);
+}
+
+/* On the narrowest phones the astronaut needs its own space below the text. */
+@media (max-width: 22rem) {
+  .hero {
+    padding-bottom: calc(var(--orb-size) * 0.447 + 5.5rem);
+  }
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    padding-bottom: calc(var(--orb-size) * 0.447 - 5rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    --orb-size: clamp(40rem, 80vw - 10rem, 76rem);
+    padding-bottom: 4rem;
+  }
+}
+
 /* Hero orb (see HeroOrb). The cursor is the light: --lx/--ly place the highlight and
    --dx/--dy push the shading to the far side. Rings and moons are drawn in two SVG
    layers so the near half of each orbit passes in front of the sphere. */
 .hero-orb {
-  --orb-size: clamp(22rem, 36vw, 36rem);
   --orb-hi: #fff7ee;
   --orb-base-a: #ffe0c8;
   --orb-base-b: #f8b48e;
@@ -250,16 +275,15 @@ html.dark .spotlight::before {
   --orb-moon-2: #8a8377;
   --orb-moon-3: #7d97cf;
 
-  /* Centred a little in from the content's right edge, level with the copy under the headline. */
   position: absolute;
-  bottom: 13rem;
-  left: calc(50% + min(50%, var(--container-page) / 2) - 2rem - var(--orb-size) * 0.29);
-  display: none;
+  top: calc(100% - var(--orb-size) * 0.184);
+  left: 88%;
+  display: grid;
   width: var(--orb-size);
   aspect-ratio: 1;
-  margin: 0 0 calc(var(--orb-size) / -2) calc(var(--orb-size) / -2);
+  margin: calc(var(--orb-size) / -2) 0 0 calc(var(--orb-size) / -2);
   pointer-events: none;
-  animation: orb-in 1.4s var(--ease-out-soft) 0.35s both;
+  animation: orb-in 0.9s var(--ease-out-soft) both;
 }
 
 html.dark .hero-orb {
@@ -279,25 +303,8 @@ html.dark .hero-orb {
 
 @media (min-width: 64rem) {
   .hero-orb {
-    display: grid;
-  }
-}
-
-/* Below lg the orb sits in the page flow beside "Previously at", with the astronaut on top.
-   The negative margins trim the empty corners of its square stage. */
-.hero-orb.is-compact {
-  --orb-size: clamp(12rem, 56vw, 17rem);
-  position: relative;
-  bottom: auto;
-  left: auto;
-  display: grid;
-  flex: none;
-  margin: calc(var(--orb-size) * -0.08) calc(var(--orb-size) * -0.12) calc(var(--orb-size) * -0.16) 0;
-}
-
-@media (min-width: 64rem) {
-  .hero-orb.is-compact {
-    display: none;
+    top: 62%;
+    left: 91%;
   }
 }
 
@@ -459,13 +466,11 @@ html.dark .hero-orb-swirl {
 @keyframes orb-in {
   from {
     opacity: 0;
-    scale: 0.9;
-    filter: blur(12px);
+    scale: 0.94;
   }
   to {
     opacity: 1;
     scale: 1;
-    filter: none;
   }
 }
 
@@ -494,7 +499,7 @@ html.dark .astronaut {
   --astro-shadow: rgb(0 0 0 / 0.55);
 }
 
-/* Sitting on top of the compact orb's sphere (which starts 23.7% down its stage). The em
+/* On screens below lg, sitting on top of the sphere (which starts 23.7% down its stage). The em
    values are the seat's offset inside the SVG. */
 .astronaut.on-planet {
   z-index: 1;
@@ -503,6 +508,12 @@ html.dark .astronaut {
   left: calc(50% - 0.292em);
   top: calc(23.7% - 0.87em);
   pointer-events: auto;
+}
+
+@media (min-width: 64rem) {
+  .astronaut.on-planet {
+    display: none;
+  }
 }
 
 /* Hidden until its script drops it in, so it never shows at its seat before arriving. */

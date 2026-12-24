@@ -19,7 +19,7 @@ let heroReturns = 0
 type Travel = 'waiting' | 'arriving' | 'seated' | 'leaving' | 'gone'
 
 type Props = {
-  /** Sit on a word (its parent span) or on top of the compact orb's planet. */
+  /** Sit on a word (its parent span) or on top of the planet. */
   perch?: 'word' | 'planet'
   /** Where on the word it sits, in em from the word's top-left. */
   seat?: { x: number; y: number }
@@ -92,8 +92,7 @@ export function Astronaut({
       leaveLine = Math.max(top + area.offsetHeight * 0.18, headY - innerHeight * 0.45)
       returnLine = top + area.offsetHeight * 0.06
       if (watch !== 'orb') return
-      const orbEl = svg.closest('.hero-orb') ?? [...area.querySelectorAll('.hero-orb')].find((o) => o.getClientRects().length)
-      const orb = orbEl?.getBoundingClientRect()
+      const orb = area.querySelector('.hero-orb')?.getBoundingClientRect()
       if (orb) planet = { x: orb.left + scrollX + orb.width / 2, y: orb.top + scrollY + orb.height / 2, unit: orb.width / 200 }
     }
 
@@ -108,9 +107,11 @@ export function Astronaut({
 
     let travel: Travel = still ? 'seated' : 'waiting'
     let travelT = 0
-    let delay = journey === 'arrives' ? 0.35 : 1.1
+    let delay = journey === 'arrives' ? 0.35 : 0.7
     let seenReturns = heroReturns
     const drop = perch === 'planet' ? 160 : 230
+    // The planet is at the right edge of the screen, so from there it jumps left.
+    const heading = perch === 'planet' ? -0.5 : 1
     const setTravel = (next: Travel) => {
       travel = next
       travelT = 0
@@ -202,9 +203,9 @@ export function Astronaut({
           armAngle = ARM_REST - c * 30
         } else {
           const air = travelT - crouch
-          flyX = (160 * air) / pxUnit
+          flyX = (160 * heading * air) / pxUnit
           flyY = (-270 * air + 0.5 * GRAVITY * air * air) / pxUnit
-          spin = air * 320
+          spin = air * 320 * heading
           armAngle = -120 + Math.sin(air * 22) * 35
           kick = 24 + Math.sin(air * 17) * 14
           alpha = Math.min(1, Math.max(0, (1.35 - air) / 0.35))
