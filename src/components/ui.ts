@@ -15,5 +15,4 @@ export const nudgeUpRight = `${nudge} group-hover/btn:translate-x-0.5 group-hove
 export const nudgeDown = `${nudge} group-hover/btn:translate-y-0.5 group-hover/link:translate-y-0.5`
 export const nudgeUp = `${nudge} group-hover/link:-translate-y-0.5`
 
-export const chip = 'rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-muted'
 export const eyebrow = 'font-mono text-xs font-medium tracking-[0.04em]'
