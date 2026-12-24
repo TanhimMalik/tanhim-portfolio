@@ -28,7 +28,7 @@ export function Contact() {
     <footer id="contact" className="pt-12 pb-10 sm:pt-16">
       <div className={container}>
         <Reveal>
-          <div className="relative isolate overflow-clip rounded-[2rem] border border-line bg-surface px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+          <div className="relative isolate overflow-clip rounded-panel border border-line bg-surface px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
             <div ref={glowRef} aria-hidden className="pointer-events-none absolute inset-0 -z-10">
               <div data-pull="1" className="absolute -right-24 -bottom-48">
                 <div className="size-[30rem] animate-drift-a rounded-full bg-[#ffb28a] opacity-40 blur-[110px] dark:opacity-15" />
@@ -39,7 +39,7 @@ export function Contact() {
             </div>
 
             <p className={`${eyebrow} text-accent-ink`}>Contact</p>
-            <h2 className="mt-4 max-w-3xl text-[clamp(2.5rem,6vw,4.75rem)] leading-[0.95] font-bold tracking-[-0.045em]">
+            <h2 className="mt-4 max-w-3xl text-headline">
               Let's{' '}
               <span className="relative inline-block">
                 talk.
@@ -84,7 +84,7 @@ export function Contact() {
           <p>
             © {new Date().getFullYear()} {profile.name}
           </p>
-          <a href="#top" className="group/link inline-flex items-center gap-1.5 font-medium transition-colors hover:text-ink">
+          <a href="#top" className="group/link inline-flex min-h-6 items-center gap-1.5 font-medium transition-colors hover:text-ink">
             <span className={underline}>Back to top</span>
             <ArrowUp weight="bold" className={`size-3.5 ${nudgeUp}`} aria-hidden />
           </a>

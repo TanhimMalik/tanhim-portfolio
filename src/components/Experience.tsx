@@ -19,7 +19,7 @@ function withMetrics(text: string) {
 
 export function Experience() {
   return (
-    <section id="experience" className="py-20 sm:py-24">
+    <section id="experience" className="py-section">
       <div className={container}>
         <SectionHeading label="Experience" title="Where I've worked." aside="Real teams, real users." />
 
@@ -38,7 +38,7 @@ export function Experience() {
                   <div className="lg:col-span-8">
                     <ul className="space-y-4">
                       {job.points.map((point) => (
-                        <li key={point} className="flex gap-4 text-[17px] leading-relaxed text-ink-soft">
+                        <li key={point} className="flex gap-4 text-prose text-ink-soft">
                           <span aria-hidden className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-accent" />
                           <span>{withMetrics(point)}</span>
                         </li>

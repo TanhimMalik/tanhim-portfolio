@@ -14,16 +14,33 @@
   --color-ink: #16140f;
   --color-ink-soft: #3a362e;
   --color-muted: #5f594e;
-  --color-faint: #8a8377;
+  --color-faint: #756e62;
   --color-accent: #ff5a1f;
-  --color-accent-ink: #c2410c;
+  --color-accent-ink: #b83c0a;
   --color-on-accent: #16140f;
 
   --color-night: #101318;
-  --color-night-raised: #181c23;
-  --color-night-line: #2a303a;
   --color-night-ink: #f3f0ea;
-  --color-night-muted: #a8a399;
+
+  --text-display: clamp(2.75rem, 7vw, 5.75rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 700;
+  --text-headline: clamp(2.5rem, 6vw, 5rem);
+  --text-headline--line-height: 0.95;
+  --text-headline--letter-spacing: -0.045em;
+  --text-headline--font-weight: 700;
+  --text-title: clamp(2.25rem, 5vw, 3.75rem);
+  --text-title--line-height: 1;
+  --text-title--letter-spacing: -0.04em;
+  --text-title--font-weight: 700;
+  --text-prose: 1.0625rem;
+  --text-prose--line-height: 1.65;
+
+  --container-page: 80rem;
+  --spacing-section: clamp(4rem, 7vw, 6rem);
+  --radius-panel: 0.75rem;
+  --shadow-float: 0 12px 32px -14px rgb(22 20 15 / 0.22);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -82,7 +99,7 @@
     --color-ink: #f3f0ea;
     --color-ink-soft: #d7d2c8;
     --color-muted: #a9a399;
-    --color-faint: #7f796f;
+    --color-faint: #958e83;
     --color-accent-ink: #ff8b5e;
   }
 
@@ -106,7 +123,7 @@
 
   ::selection {
     background: var(--color-accent);
-    color: #fff;
+    color: var(--color-on-accent);
   }
 
   :focus-visible {
@@ -119,21 +136,20 @@
   }
 }
 
+/* Content is visible by default. Reveal only hides what is still below the screen. */
 .reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  filter: blur(3px);
   transition:
-    opacity 0.65s var(--ease-out-soft),
-    transform 0.65s var(--ease-out-soft),
-    filter 0.65s var(--ease-out-soft);
+    opacity 0.6s var(--ease-out-soft),
+    transform 0.6s var(--ease-out-soft);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-  filter: none;
+@media screen {
+  .reveal.is-waiting {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: none;
+  }
 }
 
 /* Theme switch: the new theme grows out of the toggle as a circle (see useTheme). */
@@ -237,7 +253,7 @@ html.dark .spotlight::before {
   /* Centred a little in from the content's right edge, level with the copy under the headline. */
   position: absolute;
   bottom: 13rem;
-  left: calc(50% + min(50%, 36rem) - 2rem - var(--orb-size) * 0.29);
+  left: calc(50% + min(50%, var(--container-page) / 2) - 2rem - var(--orb-size) * 0.29);
   display: none;
   width: var(--orb-size);
   aspect-ratio: 1;
@@ -543,13 +559,6 @@ html.dark .astronaut {
     cursor: default;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-    filter: none;
-    transition: none;
-  }
-
   .spotlight::before,
   .spotlight::after {
     display: none;
@@ -559,7 +568,9 @@ html.dark .astronaut {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }

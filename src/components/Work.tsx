@@ -13,7 +13,7 @@ export function Work() {
   const others = projects.filter((project) => !project.highlights)
 
   return (
-    <section id="work" className="py-20 sm:py-24">
+    <section id="work" className="py-section">
       <div className={container}>
         <SectionHeading label="Selected work" title="Things I've built." />
 
@@ -33,7 +33,7 @@ export function Work() {
 
             <div className="flex flex-col gap-6">
               <Reveal delay={80} className="flex-1">
-                <article className="spotlight flex h-full flex-col rounded-[2rem] border border-line bg-surface p-6 sm:p-8">
+                <article className="spotlight flex h-full flex-col rounded-panel border border-line bg-surface p-6 sm:p-8">
                   <p className={`${eyebrow} text-muted`}>Meta</p>
                   <h3 className="mt-3 text-2xl font-bold tracking-tight">{thisSite.name}</h3>
                   <p className="mt-3 leading-relaxed text-muted">{thisSite.description}</p>
@@ -55,7 +55,7 @@ export function Work() {
                   href={profile.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="group relative flex h-full min-h-56 flex-col justify-between overflow-clip rounded-[2rem] bg-accent p-6 text-on-accent transition hover:brightness-105 sm:p-8"
+                  className="group relative flex h-full min-h-56 flex-col justify-between overflow-clip rounded-panel bg-accent p-6 text-on-accent transition hover:brightness-105 sm:p-8"
                 >
                   <GithubLogo weight="fill" className="size-9" aria-hidden />
                   <ArrowUpRight
@@ -83,7 +83,7 @@ function FeatureCard({ project, flip }: { project: Project; flip: boolean }) {
   const highlights = project.highlights ?? []
 
   return (
-    <article className="spotlight group overflow-clip rounded-[2rem] border border-line bg-surface">
+    <article className="spotlight group overflow-clip rounded-panel border border-line bg-surface">
       <div className="grid lg:grid-cols-12">
         <div
           className={`flex flex-col justify-end overflow-clip border-b border-line bg-sunken px-5 pt-5 sm:px-8 sm:pt-8 lg:col-span-7 lg:border-b-0 lg:pt-12 ${flip ? 'lg:order-2 lg:border-l' : 'lg:border-r'}`}
@@ -91,7 +91,7 @@ function FeatureCard({ project, flip }: { project: Project; flip: boolean }) {
           <Tilt>
             <Screenshot
               project={project}
-              sizes="(min-width: 1152px) 570px, (min-width: 1024px) calc(58vw - 100px), (min-width: 640px) calc(100vw - 128px), calc(100vw - 80px)"
+              sizes="(min-width: 1280px) 645px, (min-width: 1024px) calc(58vw - 100px), (min-width: 640px) calc(100vw - 128px), calc(100vw - 80px)"
             />
           </Tilt>
         </div>
@@ -100,7 +100,7 @@ function FeatureCard({ project, flip }: { project: Project; flip: boolean }) {
             <h3 className="text-3xl font-bold tracking-tight">{project.name}</h3>
             {project.status && <StatusBadge status={project.status} />}
           </div>
-          <p className="mt-3 text-[17px] leading-relaxed text-muted">{project.description}</p>
+          <p className="mt-3 text-prose text-muted">{project.description}</p>
           <StackChips stack={project.stack} />
           <ProjectLinks project={project} />
         </div>
@@ -124,12 +124,12 @@ function FeatureCard({ project, flip }: { project: Project; flip: boolean }) {
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="spotlight group flex h-full flex-col overflow-clip rounded-[2rem] border border-line bg-surface">
+    <article className="spotlight group flex h-full flex-col overflow-clip rounded-panel border border-line bg-surface">
       <div className="overflow-clip border-b border-line bg-sunken px-5 pt-5 sm:px-8 sm:pt-8">
         <div className="transition duration-500 ease-out group-hover:-translate-y-1">
           <Screenshot
             project={project}
-            sizes="(min-width: 1024px) 655px, (min-width: 640px) calc(100vw - 128px), calc(100vw - 80px)"
+            sizes="(min-width: 1280px) 737px, (min-width: 1024px) calc(67vw - 117px), (min-width: 640px) calc(100vw - 128px), calc(100vw - 80px)"
             className="aspect-[1600/756] object-cover object-top"
           />
         </div>
@@ -210,7 +210,7 @@ function Screenshot({ project, sizes, className = '' }: { project: Project; size
     }
   }, [canPlay])
 
-  const frame = `w-full rounded-t-xl shadow-[0_20px_50px_-20px_rgba(22,20,15,0.35)] ring-1 ring-ink/10 ${className}`
+  const frame = `w-full rounded-t-lg ring-1 ring-ink/10 ${className}`
   const showing = active && playing
 
   return (

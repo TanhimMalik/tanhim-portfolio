@@ -6,7 +6,7 @@ import { container, eyebrow } from './ui'
 // One row per category: the label on the left and its tools as logo chips that wrap.
 export function Stack() {
   return (
-    <section id="stack" className="py-20 sm:py-24">
+    <section id="stack" className="py-section">
       <div className={container}>
         <SectionHeading label="Stack" title="Tools I reach for." />
 

@@ -66,7 +66,7 @@ export function Nav() {
     <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4">
       <nav
         aria-label="Main"
-        className="mx-auto flex max-w-3xl items-center justify-between gap-2 rounded-full border border-line/80 bg-surface/75 p-1.5 pl-2 shadow-[0_12px_32px_-14px_rgba(22,20,15,0.22)] backdrop-blur-md"
+        className="mx-auto flex max-w-3xl items-center justify-between gap-2 rounded-full border border-line/80 bg-surface/75 p-1.5 pl-2 shadow-float backdrop-blur-md"
       >
         <a href="#top" className="flex items-center gap-2.5 font-display text-[15px] font-bold tracking-tight whitespace-nowrap">
           <svg viewBox="0 0 64 64" aria-hidden className="size-8 shrink-0">
@@ -138,7 +138,7 @@ export function Nav() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="mx-auto mt-2 max-w-3xl rounded-3xl border border-line bg-surface p-2 shadow-xl md:hidden"
+        className="mx-auto mt-2 max-w-3xl rounded-panel border border-line bg-surface p-2 shadow-float md:hidden"
       >
         <ul>
           {LINKS.map((link) => (
@@ -146,7 +146,7 @@ export function Nav() {
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-2xl px-4 py-3 text-base font-medium text-ink transition-colors hover:bg-sunken"
+                className="block rounded-lg px-4 py-3 text-base font-medium text-ink transition-colors hover:bg-sunken"
               >
                 {link.label}
               </a>
@@ -157,7 +157,7 @@ export function Nav() {
               type="button"
               onClick={toggle}
               aria-label={themeLabel}
-              className="flex w-full cursor-pointer items-center justify-between rounded-2xl px-4 py-3 text-base font-medium text-ink transition-colors hover:bg-sunken"
+              className="flex w-full cursor-pointer items-center justify-between rounded-lg px-4 py-3 text-base font-medium text-ink transition-colors hover:bg-sunken"
             >
               {dark ? 'Light mode' : 'Dark mode'}
               <ThemeIcon weight="bold" className="size-5" aria-hidden />

@@ -6,7 +6,7 @@ import { container, eyebrow } from './ui'
 
 export function Impact() {
   return (
-    <section aria-label="Impact" className="pb-20 sm:pb-24">
+    <section aria-label="Impact" className="pb-section">
       <ul className={`${container} spotlight-group grid gap-3 sm:grid-cols-2 lg:grid-cols-4`}>
         {impact.map((item, i) => (
           <li key={item.label}>
@@ -14,7 +14,7 @@ export function Impact() {
               {/* Links to the Experience bullet this number comes from (see withMetrics). */}
               <a
                 href={`#metric-${parseInt(item.value, 10)}`}
-                className="spotlight group flex h-full flex-col rounded-3xl border border-line bg-surface p-6 sm:p-7"
+                className="spotlight group flex h-full flex-col rounded-panel border border-line bg-surface p-6 sm:p-7"
               >
                 <span className="flex items-center justify-between">
                   <span className={`${eyebrow} text-muted`}>{item.where}</span>

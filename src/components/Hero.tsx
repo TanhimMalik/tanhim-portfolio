@@ -37,7 +37,7 @@ export function Hero() {
           </a>
         </Reveal>
 
-        <h1 className="mt-8 max-w-5xl text-[clamp(2.75rem,7vw,5.75rem)] leading-[0.95] font-bold tracking-[-0.045em]">
+        <h1 className="mt-8 max-w-5xl text-display">
           <Words text={`Hi, I'm ${profile.firstName}.`} start={0} />{' '}
           {/* On desktop the middle line is fixed so "the" ends a line and the astronaut has clear space above it. */}
           <span className="block text-faint">
