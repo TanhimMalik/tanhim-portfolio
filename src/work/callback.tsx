@@ -16,7 +16,7 @@ const results = [
   ['Model calls', 'None', 'None', '10 of 103'],
 ]
 
-mount(
+const page = mount(
   <CaseStudy
     project={callback}
     next={shipyard}
@@ -184,3 +184,5 @@ mount(
     </Section>
   </CaseStudy>,
 )
+
+export default page

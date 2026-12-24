@@ -439,12 +439,14 @@ html.dark .astronaut {
 }
 
 /* Hidden until its script drops it in, so it never shows at its seat before arriving. */
-.astronaut [data-fly] {
+.astronaut [data-fly],
+.astronaut [data-shadow] {
   opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .astronaut [data-fly] {
+  .astronaut [data-fly],
+  .astronaut [data-shadow] {
     opacity: 1;
   }
 }

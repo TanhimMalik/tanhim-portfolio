@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { DownloadSimple, List, Moon, Sun, X } from '@phosphor-icons/react'
 import { profile } from '../data'
-import { useTheme } from '../useTheme'
+import { toggleTheme } from '../theme'
 import { nudgeDown } from './ui'
 
 const LINKS = [
@@ -11,14 +11,26 @@ const LINKS = [
   { href: '#contact', label: 'Contact' },
 ]
 
+// The theme you'd switch to. CSS picks it, so it's right before the script loads.
+const ThemeName = () => (
+  <>
+    <span className="dark:hidden">dark mode</span>
+    <span className="hidden dark:inline">light mode</span>
+  </>
+)
+
+const ThemeIcon = () => (
+  <>
+    <Moon weight="bold" className="size-5 dark:hidden" aria-hidden />
+    <Sun weight="bold" className="hidden size-5 dark:block" aria-hidden />
+  </>
+)
+
 // On a case study the links lead back to the homepage's sections, and Work stays marked.
 export function Nav({ caseStudy = false }: { caseStudy?: boolean }) {
   const base = caseStudy ? '/' : ''
   const [active, setActive] = useState(caseStudy ? '#work' : '')
   const [open, setOpen] = useState(false)
-  const { dark, toggle } = useTheme()
-  const ThemeIcon = dark ? Sun : Moon
-  const themeLabel = dark ? 'Switch to light mode' : 'Switch to dark mode'
   const [hovered, setHovered] = useState<string | null>(null)
   const [pill, setPill] = useState({ left: 0, width: 0, visible: false, instant: true })
   const linksRef = useRef<HTMLDivElement>(null)
@@ -130,11 +142,13 @@ export function Nav({ caseStudy = false }: { caseStudy?: boolean }) {
         <div className="flex items-center gap-1">
           <button
             type="button"
-            onClick={toggle}
-            aria-label={themeLabel}
+            onClick={toggleTheme}
             className="hidden size-10 cursor-pointer place-items-center rounded-full text-ink transition hover:bg-sunken md:grid"
           >
-            <ThemeIcon weight="bold" className="size-5" aria-hidden />
+            <span className="sr-only">
+              Switch to <ThemeName />
+            </span>
+            <ThemeIcon />
           </button>
           <a
             href={profile.resume}
@@ -178,12 +192,13 @@ export function Nav({ caseStudy = false }: { caseStudy?: boolean }) {
           <li className="mt-1 border-t border-line pt-1">
             <button
               type="button"
-              onClick={toggle}
-              aria-label={themeLabel}
+              onClick={toggleTheme}
               className="flex w-full cursor-pointer items-center justify-between rounded-lg px-4 py-3 text-base font-medium text-ink transition-colors hover:bg-sunken"
             >
-              {dark ? 'Light mode' : 'Dark mode'}
-              <ThemeIcon weight="bold" className="size-5" aria-hidden />
+              <span className="first-letter:uppercase">
+                <ThemeName />
+              </span>
+              <ThemeIcon />
             </button>
           </li>
         </ul>

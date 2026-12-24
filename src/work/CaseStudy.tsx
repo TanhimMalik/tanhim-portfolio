@@ -50,7 +50,7 @@ export function CaseStudy({ project, next, hero, children }: CaseStudyProps) {
           </span>
         </a>
         <div className="mt-8 flex flex-col gap-3 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
+          <p suppressHydrationWarning>
             © {new Date().getFullYear()} {profile.name}
           </p>
           <p className="flex flex-wrap gap-x-6 gap-y-2 font-semibold">

@@ -6,7 +6,7 @@ import { Bullets, CaseStudy, Flow, Points, Section } from './CaseStudy'
 const [, shipyard, soldra] = projects
 const [build, check, recover, live] = shipyard.highlights!
 
-mount(
+const page = mount(
   <CaseStudy project={shipyard} next={soldra} hero={<ShipyardDemo project={shipyard} />}>
     <Section title="The problem">
       <p>
@@ -119,3 +119,5 @@ mount(
     </Section>
   </CaseStudy>,
 )
+
+export default page

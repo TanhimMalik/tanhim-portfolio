@@ -89,7 +89,7 @@ export function Contact() {
         </Reveal>
 
         <div className="mt-auto flex flex-col-reverse gap-3 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
+          <p suppressHydrationWarning>
             © {new Date().getFullYear()} {profile.name}
           </p>
           <a href="#top" className="group/link inline-flex min-h-6 items-center gap-1.5 font-medium transition-colors hover:text-ink">

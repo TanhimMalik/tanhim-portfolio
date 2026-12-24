@@ -1,4 +1,6 @@
 import App from './App.tsx'
 import { mount } from './mount'
 
-mount(<App />)
+const page = mount(<App />)
+
+export default page

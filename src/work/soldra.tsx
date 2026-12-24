@@ -15,7 +15,7 @@ const periods = [
   { name: 'Q4', months: 'Sep to Dec', due: 'Jan 15', span: 'sm:col-span-4' },
 ]
 
-mount(
+const page = mount(
   <CaseStudy
     project={soldra}
     next={callback}
@@ -82,3 +82,5 @@ mount(
     </Section>
   </CaseStudy>,
 )
+
+export default page
