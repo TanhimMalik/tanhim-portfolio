@@ -1,18 +1,4 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { Analytics } from '@vercel/analytics/react'
-import '@fontsource-variable/bricolage-grotesque/opsz.css'
-import '@fontsource-variable/inter'
-import '@fontsource-variable/jetbrains-mono'
-import './index.css'
 import App from './App.tsx'
-import { initSpotlight } from './spotlight'
+import { mount } from './mount'
 
-initSpotlight()
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-    <Analytics />
-  </StrictMode>,
-)
+mount(<App />)

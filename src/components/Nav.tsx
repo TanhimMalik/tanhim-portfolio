@@ -11,8 +11,10 @@ const LINKS = [
   { href: '#contact', label: 'Contact' },
 ]
 
-export function Nav() {
-  const [active, setActive] = useState('')
+// On a case study the links lead back to the homepage's sections, and Work stays marked.
+export function Nav({ caseStudy = false }: { caseStudy?: boolean }) {
+  const base = caseStudy ? '/' : ''
+  const [active, setActive] = useState(caseStudy ? '#work' : '')
   const [open, setOpen] = useState(false)
   const { dark, toggle } = useTheme()
   const ThemeIcon = dark ? Sun : Moon
@@ -26,7 +28,7 @@ export function Nav() {
 
   useLayoutEffect(() => {
     const measure = () => {
-      const link = target ? linksRef.current?.querySelector<HTMLElement>(`a[href="${target}"]`) : null
+      const link = target ? linksRef.current?.querySelector<HTMLElement>(`a[href$="${target}"]`) : null
       setPill((prev) =>
         link
           ? { left: link.offsetLeft, width: link.offsetWidth, visible: true, instant: !prev.visible }
@@ -77,11 +79,17 @@ export function Nav() {
 
   return (
     <header ref={headerRef} className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-canvas"
+      >
+        Skip to content
+      </a>
       <nav
         aria-label="Main"
         className="mx-auto flex max-w-3xl items-center justify-between gap-2 rounded-full border border-line/80 bg-surface/90 p-1.5 pl-2 shadow-float backdrop-blur-md"
       >
-        <a href="#top" className="flex items-center gap-2.5 font-display text-[15px] font-bold tracking-tight whitespace-nowrap">
+        <a href={caseStudy ? '/' : '#top'} className="flex items-center gap-2.5 font-display text-[15px] font-bold tracking-tight whitespace-nowrap">
           <svg viewBox="0 0 64 64" aria-hidden className="size-8 shrink-0">
             <rect width="64" height="64" rx="16" className="fill-ink" />
             <path d="M14 15h28v8H32v26h-8V23H14z" className="fill-canvas" />
@@ -102,7 +110,7 @@ export function Nav() {
             {LINKS.map((link) => (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={base + link.href}
                   aria-current={active === link.href ? 'location' : undefined}
                   onPointerEnter={() => setHovered(link.href)}
                   onFocus={() => setHovered(link.href)}
@@ -158,7 +166,7 @@ export function Nav() {
           {LINKS.map((link) => (
             <li key={link.href}>
               <a
-                href={link.href}
+                href={base + link.href}
                 onClick={() => setOpen(false)}
                 className="block rounded-lg px-4 py-3 text-base font-medium text-ink transition-colors hover:bg-sunken"
               >

@@ -1,15 +1,16 @@
 import type { PropsWithChildren } from 'react'
-import { ArrowUpRight, GithubLogo, LockSimple, Plus } from '@phosphor-icons/react'
+import { ArrowUpRight, Plus } from '@phosphor-icons/react'
 import { profile, projects, thisSite, type Project } from '../data'
 import { Clip } from './Clip'
+import { EventReplay } from './EventReplay'
+import { ProjectLinks, TechList } from './ProjectLinks'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 import { ShipyardDemo } from './ShipyardDemo'
 import { SoldraSale } from './SoldraSale'
-import { TrackrReplay } from './TrackrReplay'
-import { buttonPrimary, buttonSecondary, container, eyebrow, nudgeUpRight, textLink, underline } from './ui'
+import { container, eyebrow, nudgeUpRight, textLink, underline } from './ui'
 
-const [trackr, shipyard, soldra, storeAdmin] = projects
+const [callback, shipyard, soldra, storeAdmin] = projects
 
 export function Work() {
   return (
@@ -18,16 +19,16 @@ export function Work() {
         <SectionHeading label="Selected work" title="Things I've built." />
 
         <Flagship>
-          <Intro project={trackr} />
+          <Intro project={callback} />
           <div className="mt-10 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="overflow-clip rounded-panel border border-line lg:col-span-7">
-              <Clip project={trackr} />
+              <Clip project={callback} />
             </div>
             <div className="lg:col-span-5">
-              <TrackrReplay />
+              <EventReplay />
             </div>
           </div>
-          <UnderTheHood project={trackr} />
+          <UnderTheHood project={callback} />
         </Flagship>
 
         <Flagship>
@@ -44,7 +45,7 @@ export function Work() {
               <p className={`${eyebrow} text-accent-ink`}>{soldra.status}</p>
               <h3 className="mt-3 text-title">{soldra.name}</h3>
               <p className="mt-4 text-prose text-ink-soft">{soldra.description}</p>
-              <Links project={soldra} />
+              <ProjectLinks project={soldra} />
               <div className="mt-8">
                 <SoldraSale />
               </div>
@@ -109,35 +110,8 @@ function Intro({ project }: { project: Project }) {
       <h3 className="text-headline lg:col-span-5">{project.name}</h3>
       <div className="lg:col-span-7">
         <p className="max-w-2xl text-prose text-ink-soft">{project.description}</p>
-        <Links project={project} />
+        <ProjectLinks project={project} />
       </div>
-    </div>
-  )
-}
-
-function Links({ project }: { project: Project }) {
-  if (!project.source) {
-    return (
-      <p className="mt-4 flex items-center gap-2 text-sm text-muted">
-        <LockSimple weight="bold" className="size-4 shrink-0" aria-hidden />
-        {project.note}
-      </p>
-    )
-  }
-
-  return (
-    <div className="mt-6 flex flex-wrap items-center gap-3">
-      {project.live && (
-        <a href={project.live} target="_blank" rel="noreferrer" className={buttonPrimary}>
-          {project.liveLabel}
-          <ArrowUpRight weight="bold" className={`size-4 ${nudgeUpRight}`} aria-hidden />
-        </a>
-      )}
-      <a href={project.source} target="_blank" rel="noreferrer" className={buttonSecondary}>
-        <GithubLogo weight="fill" className="size-4" aria-hidden />
-        {project.sourceLabel}
-      </a>
-      {project.note && <span className="text-sm text-muted">{project.note}</span>}
     </div>
   )
 }
@@ -167,16 +141,6 @@ function UnderTheHood({ project }: { project: Project }) {
       </div>
       <TechList project={project} />
     </div>
-  )
-}
-
-function TechList({ project }: { project: Project }) {
-  return (
-    <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted" aria-label="Built with">
-      {project.stack.map((tech) => (
-        <li key={tech}>{tech}</li>
-      ))}
-    </ul>
   )
 }
 

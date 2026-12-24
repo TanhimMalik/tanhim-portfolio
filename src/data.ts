@@ -1,9 +1,9 @@
 import soldraShot from './assets/projects/soldra-dashboard.webp'
 import soldraShotSmall from './assets/projects/soldra-dashboard-800.webp'
 import soldraClip from './assets/projects/soldra.mp4'
-import trackrShot from './assets/projects/trackr.webp'
-import trackrShotSmall from './assets/projects/trackr-800.webp'
-import trackrClip from './assets/projects/trackr.mp4'
+import callbackShot from './assets/projects/callback.webp'
+import callbackShotSmall from './assets/projects/callback-800.webp'
+import callbackClip from './assets/projects/callback.mp4'
 import shipyardShot from './assets/projects/shipyard.webp'
 import shipyardShotSmall from './assets/projects/shipyard-800.webp'
 import shipyardClip from './assets/projects/shipyard.mp4'
@@ -72,6 +72,7 @@ export const impact = [
 
 export type Project = {
   name: string
+  caseStudy?: string
   description: string
   screenshot: string
   screenshotSmall: string
@@ -90,14 +91,15 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: 'Trackr',
+    name: 'Callback',
+    caseStudy: '/work/callback/',
     description:
       'An automatic job-application tracker. It records each application from Gmail and a Chrome extension, keeps its status up to date with a full timeline and one-click undo, and scores how well each job fits your resume.',
-    screenshot: trackrShot,
-    screenshotSmall: trackrShotSmall,
-    height: 911,
-    alt: "Trackr's applications board: saved and applied jobs, assessments, interviews and an offer, each card showing how it was found.",
-    clip: trackrClip,
+    screenshot: callbackShot,
+    screenshotSmall: callbackShotSmall,
+    height: 900,
+    alt: "Callback's overview with sample data: what needs attention, and a timeline of each application from first contact to its current stage.",
+    clip: callbackClip,
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Postgres (Supabase)', 'Drizzle', 'Claude API', 'Vitest'],
     live: 'https://trackr-coral-gamma.vercel.app/demo',
     liveLabel: 'Live demo',
@@ -125,6 +127,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Shipyard',
+    caseStudy: '/work/shipyard/',
     description:
       'A single-host deployment platform. Give it a Git repository and it builds the Dockerfile, checks that the new container is ready before sending it traffic, and brings the app back if its container crashes.',
     screenshot: shipyardShot,
@@ -157,6 +160,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Soldra',
+    caseStudy: '/work/soldra/',
     description:
       'Profit and tax tracking for online resellers. It imports sales from six marketplaces, takes off every fee and item cost, and shows what to set aside each tax quarter.',
     screenshot: soldraShot,

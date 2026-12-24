@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react'
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
 import { Impact } from './components/Impact'
@@ -8,14 +9,18 @@ import { Education } from './components/Education'
 import { Contact } from './components/Contact'
 
 function App() {
+  // A link like /#work from a case study arrives before React has drawn the section, so the
+  // browser can't scroll to it. Run it again once the fonts are in, since they change the layout.
+  useLayoutEffect(() => {
+    const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+    if (!location.hash || visit?.type !== 'navigate') return
+    const jump = () => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+    jump()
+    document.fonts.ready.then(jump)
+  }, [])
+
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-canvas"
-      >
-        Skip to content
-      </a>
       <Nav />
       <main id="main">
         <Hero />

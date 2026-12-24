@@ -11,10 +11,10 @@ const events = [
   { title: 'Confirmation email, arrives late', date: 'Oct 2', stage: 1 },
 ]
 
-export function TrackrReplay() {
+export function EventReplay() {
   const [undone, setUndone] = useState<number[]>([])
   const active = events.filter((_, i) => !undone.includes(i))
-  // Trackr replays events by date and only moves forward, which here is the furthest stage reached.
+  // Callback replays events by date and only moves forward, which here is the furthest stage reached.
   const current = Math.max(...active.map((event) => event.stage))
 
   const toggle = (i: number) => setUndone(undone.includes(i) ? undone.filter((n) => n !== i) : [...undone, i])

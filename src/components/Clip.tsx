@@ -50,7 +50,7 @@ export function Clip({ project, sizes = wide }: { project: Project; sizes?: stri
         type="button"
         onClick={toggle}
         aria-label={`${playing ? 'Pause' : 'Play clip'}: ${project.name}`}
-        className="absolute right-3 bottom-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-night px-4 text-sm font-semibold text-night-ink transition-colors hover:border-white/40"
+        className="absolute bottom-3 left-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-night px-4 text-sm font-semibold text-night-ink transition-colors hover:border-white/40"
       >
         {playing ? <Pause weight="fill" className="size-4" aria-hidden /> : <Play weight="fill" className="size-4" aria-hidden />}
         {playing ? 'Pause' : 'Play clip'}

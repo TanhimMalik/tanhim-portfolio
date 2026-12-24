@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#151412" />
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.classList.remove('dark')
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f4ee')
+        }
+      } catch {}
+    </script>
+    <title>Callback case study | Tanhim Malik</title>
+    <meta
+      name="description"
+      content="How Callback, a job application tracker, turns late and repeated updates into a history you can check and undo."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://tanhimmalik.vercel.app/work/callback/" />
+    <meta property="og:title" content="Callback case study | Tanhim Malik" />
+    <meta
+      property="og:description"
+      content="How Callback, a job application tracker, turns late and repeated updates into a history you can check and undo."
+    />
+    <meta property="og:image" content="https://tanhimmalik.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Callback case study | Tanhim Malik" />
+    <meta
+      name="twitter:description"
+      content="How Callback, a job application tracker, turns late and repeated updates into a history you can check and undo."
+    />
+    <meta name="twitter:image" content="https://tanhimmalik.vercel.app/og-image.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/work/callback.tsx"></script>
+  </body>
+</html>
