@@ -15,9 +15,9 @@
   --color-ink-soft: #3a362e;
   --color-muted: #5f594e;
   --color-faint: #756e62;
-  --color-accent: #ff5a1f;
-  --color-accent-ink: #b83c0a;
-  --color-on-accent: #16140f;
+  --color-accent: #2b5cff;
+  --color-accent-ink: #1c46c8;
+  --color-on-accent: #ffffff;
 
   --color-night: #101318;
   --color-night-ink: #f3f0ea;
@@ -74,7 +74,9 @@
     --color-ink-soft: #d7d2c8;
     --color-muted: #a9a399;
     --color-faint: #958e83;
+    --color-accent: #ff5a1f;
     --color-accent-ink: #ff8b5e;
+    --color-on-accent: #16140f;
   }
 
   body {
@@ -147,8 +149,8 @@
 @keyframes metric-flash {
   0%,
   35% {
-    background: rgb(255 90 31 / 0.32);
-    box-shadow: 0 0 0 5px rgb(255 90 31 / 0.14);
+    background: color-mix(in srgb, var(--color-accent) 32%, transparent);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-accent) 14%, transparent);
   }
 }
 
@@ -183,19 +185,19 @@
    --dx/--dy push the shading to the far side. Rings and moons are drawn in two SVG
    layers so the near half of each orbit passes in front of the sphere. */
 .hero-orb {
-  --orb-hi: #fff7ee;
-  --orb-base-a: #ffe0c8;
-  --orb-base-b: #f8b48e;
-  --orb-base-c: #e5845f;
-  --orb-warm: #ff7a45;
-  --orb-cool: #a9bde6;
-  --orb-shade: rgb(140 46 8 / 0.24);
-  --orb-glow: 0 44px 70px -34px rgb(255 90 31 / 0.5);
+  --orb-hi: #f6f9ff;
+  --orb-base-a: #cfdcff;
+  --orb-base-b: #6186ff;
+  --orb-base-c: #2148d8;
+  --orb-warm: #3a69ff;
+  --orb-cool: #a9c6ff;
+  --orb-shade: rgb(10 32 130 / 0.28);
+  --orb-glow: 0 44px 70px -34px rgb(43 92 255 / 0.5);
   --orb-ring: rgb(22 20 15 / 0.2);
   --orb-ring-back: rgb(22 20 15 / 0.1);
-  --orb-moon: var(--color-accent);
+  --orb-moon: #14309c;
   --orb-moon-2: #8a8377;
-  --orb-moon-3: #7d97cf;
+  --orb-moon-3: #ff7a45;
 
   position: absolute;
   top: calc(100% - var(--orb-size) * 0.184);
@@ -219,6 +221,7 @@ html.dark .hero-orb {
   --orb-glow: 0 0 90px -10px rgb(255 90 31 / 0.35);
   --orb-ring: rgb(243 240 234 / 0.22);
   --orb-ring-back: rgb(243 240 234 / 0.1);
+  --orb-moon: var(--color-accent);
   --orb-moon-2: #d7d2c8;
   --orb-moon-3: #8ea6dc;
 }
@@ -265,7 +268,7 @@ html.dark .hero-orb {
 }
 
 .hero-orb-moon.m0 {
-  filter: drop-shadow(0 0 3px rgb(255 90 31 / 0.55));
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--orb-moon) 55%, transparent));
 }
 
 .hero-orb-moon.m1 {
@@ -406,6 +409,7 @@ html.dark .hero-orb-swirl {
   --astro-boot-lo: #2f2c26;
   --astro-visor-hi: #4a5470;
   --astro-visor-lo: #101115;
+  --astro-reflection: #7fa2ff;
   --astro-shadow: rgb(22 20 15 / 0.35);
 
   position: absolute;
@@ -418,6 +422,7 @@ html.dark .astronaut {
   --astro-lo: #8d8374;
   --astro-boot-hi: #57524a;
   --astro-boot-lo: #1c1a17;
+  --astro-reflection: #ff7a45;
   --astro-shadow: rgb(0 0 0 / 0.55);
 }
 
@@ -466,7 +471,7 @@ html.dark .astronaut {
 .astronaut .astro-cuff,
 .astronaut .astro-tip { fill: var(--color-accent); }
 .astronaut .astro-wire { stroke: var(--astro-lo); stroke-width: 1.3; stroke-linecap: round; }
-.astronaut .astro-reflection { fill: #ff7a45; opacity: 0.85; }
+.astronaut .astro-reflection { fill: var(--astro-reflection); opacity: 0.85; }
 .astronaut .astro-visor-glint { fill: #fff; opacity: 0.7; }
 .astronaut .astro-glint { fill: #fff; opacity: 0.85; }
 

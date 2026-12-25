@@ -36,7 +36,7 @@ type Props = {
 }
 
 // A small astronaut sitting on a word or on the hero planet. Watching the orb, it follows
-// the orange moon (more closely while the moons are spinning) and jumps when the orb is
+// the main moon (more closely while the moons are spinning) and jumps when the orb is
 // clicked. It looks at the cursor when it comes near, waves when hovered and jumps when
 // pressed, or when a button near it is. Scrolling down, the hero one jumps off and falls
 // out of the hero, and the one at Contact drops in, as if it's the same astronaut.
